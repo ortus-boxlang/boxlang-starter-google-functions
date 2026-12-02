@@ -19,4 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bumped `boxlangVersion` to 1.18.0, which includes a security fix restricting URI-routing and `x-bx-function` header dispatch to registered handlers only (previously, any root-level `.bx` file and any of its public methods, including `Application.bx`'s lifecycle callbacks, could be reached this way).
 - Rewrote the "How Routing Works" section to document the `handlers/` convention (the previous docs described routing to any root-level `.bx` file, which is no longer supported).
 
+### Fixed
+
+- `boxlangVersion` pointed at `1.17.6`, which is not published for the Google Functions runtime, so a fresh clone failed to resolve its dependency. It now targets the latest published runtime, `1.19.0`.
+
 * First release

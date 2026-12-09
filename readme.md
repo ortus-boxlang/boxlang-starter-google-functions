@@ -212,10 +212,23 @@ Run only the main integration test class:
 gcloud auth login
 gcloud config set project YOUR_PROJECT_ID
 
-# Build the deployment ZIP
+# Build the deployment ZIP (development build)
 ./gradlew clean shadowJar buildLambdaZip
 
-# Deploy
+# Deploy whichever ZIP the build produced
+FUNCTION_NAME=YOUR_FUNCTION_NAME ./workbench/deploy.sh
+```
+
+`workbench/deploy.sh` deploys the ZIP in `build/distributions/` and tells you which one it picked. Set `GCP_REGION` to change the region (default `us-central1`) or `DEPLOY_ZIP=/path/to/file.zip` to deploy a specific file.
+
+| Build command | ZIP | Use for |
+|---|---|---|
+| `./gradlew clean shadowJar buildLambdaZip` | `boxlang-google-function-project-<version>-snapshot.zip` | Development and testing |
+| `BRANCH=main ./gradlew clean shadowJar buildLambdaZip` | `boxlang-google-function-project-<version>.zip` | Releases |
+
+If both exist, the release ZIP wins. Prefer to run `gcloud` yourself? This is what the script runs:
+
+```bash
 gcloud functions deploy YOUR_FUNCTION_NAME \
   --gen2 \
   --runtime=java21 \
@@ -223,10 +236,10 @@ gcloud functions deploy YOUR_FUNCTION_NAME \
   --entry-point=ortus.boxlang.runtime.gcp.FunctionRunner \
   --trigger-http \
   --allow-unauthenticated \
-  --source=build/distributions/boxlang-google-function-project-1.0.0.zip
+  --source=build/distributions/YOUR_ZIP_FILE.zip
 ```
 
-If you changed `version` in `gradle.properties`, update the ZIP filename in `--source` accordingly. The ZIP includes your BoxLang handlers at the package root, `boxlang.json`, `boxlang_modules/`, and `lib/` with the runtime JAR and dependencies.
+The ZIP includes your BoxLang handlers at the package root, `boxlang.json`, `boxlang_modules/`, and `lib/` with the runtime JAR and dependencies.
 
 ## 🤖 CI/CD Workflows
 

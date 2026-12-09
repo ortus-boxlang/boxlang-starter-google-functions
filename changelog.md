@@ -22,5 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `boxlangVersion` pointed at `1.17.6`, which is not published for the Google Functions runtime, so a fresh clone failed to resolve its dependency. It now targets the latest published runtime, `1.19.0`.
+- `workbench/deploy.sh` deploys whichever ZIP the build produced, the `-snapshot` ZIP from a plain build or the release ZIP from `BRANCH=main`, and the readme now documents both. Previously the `gcloud` command hard-coded the release file name, so a default build could not be deployed without setting `BRANCH=main` or editing the command.
 
 * First release
